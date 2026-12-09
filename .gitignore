@@ -7,3 +7,4 @@ __pycache__/
 .env
 .DS_Store
 figures/
+data/results/simulation/s3/analysis/

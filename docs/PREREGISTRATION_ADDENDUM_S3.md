@@ -1505,9 +1505,11 @@ Figures are written to `figures/`. The project file names the author, has
 a description that fits the release, and drops entry points of an older
 pipeline that is not released. One test, which checks the wording of the
 unreleased review document, is left out. Two source comments lose a broken
-link and a reference to a working note. The note beside the frozen submitted
-tables gives their date instead of a tag of this repository. Two comments
-lose a pointer to this repository's task list. What the collection scripts
+link and a reference to a working note. Two comments lose a pointer to this
+repository's task list. Every folder of the release has a `README.md`
+written for it, which says what the folder holds and how it is used or
+read; the one beside the frozen submitted tables takes the place of the
+note kept here. What the collection scripts
 printed while they ran (`*.log`, `summary_*.txt`) is left out; the result
 rows and the records of the two dropped models are all there. Also left out
 is `s3/analysis/`, a readout of the protocol check that was written while

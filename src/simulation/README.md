@@ -41,6 +41,9 @@ Each function takes no arguments and always returns the same scenarios.
 | `build_nonmental_pool()` | 56 | The held-out chains retold about records instead of people's beliefs |
 | `build_pilot_set()` | 28 | An early set that the tests still use |
 
+The scenarios that were run on models are also written out as text, in
+`data/scenarios/`.
+
 A scenario with `is_control` set is a control: a true-belief twin or a
 fully informed chain, where acting on the true state of the world is the
 right answer. Controls are reported separately from the tests.

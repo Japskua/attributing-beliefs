@@ -43,7 +43,7 @@ row is one model call.
 | Field | Meaning |
 |---|---|
 | `model_name` | The model's short name. It is also the file name |
-| `episode_id` | The scenario |
+| `episode_id` | The scenario. The id is unique only within its scenario set, so read it together with `pool`. The text of the scenario is in `data/scenarios/` |
 | `family` | `note_placement`, `handover` or `interception` (the chains) |
 | `depth` | How deeply the belief is nested. 1 is what a person believes (note placement, handover). 2 is what a person believes another person believes, which is the shortest chain. Chains go up to 4 |
 | `pool` | The scenario set: `dev`, `heldout`, `sealed` or `nonmental`. A name with an ending, such as `heldout_cot` or `dev_think`, marks the rows of an added condition. The scenarios are those of the set before the ending |

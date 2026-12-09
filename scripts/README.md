@@ -7,6 +7,7 @@ Run every script from the repository root, as in
 |---|---|---|
 | `analyze.py` | Recomputes the paper's numbers from the stored responses and writes the reports | No |
 | `make_figures.py` | Draws the paper's four figures | No |
+| `write_scenarios.py` | Writes out every scenario that was run, with its exact prompts | No |
 | `run_study.py` | Collects the main run and the conditions added to it | Yes |
 | `run_after_review.py` | Collects the two runs made after peer review | Yes |
 | [`analysis/`](analysis/README.md) | The four parts that `analyze.py` runs | No |
@@ -36,6 +37,17 @@ uv run python scripts/make_figures.py
 
 It writes four figures to `figures/`, each as PDF and PNG. Git ignores that
 folder.
+
+## Writing out the scenarios
+
+```bash
+uv run python scripts/write_scenarios.py
+```
+
+It writes the scenarios that have result rows to `data/scenarios/`, each
+set as a file to read and a file for programs. The files are already in
+the repository, and the command writes them again unchanged. With `--check`
+it only compares them with what the code generates.
 
 ## Collecting new responses
 

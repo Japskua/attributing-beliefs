@@ -1499,6 +1499,12 @@ The release uses plain names where this repository uses section numbers:
 One command of the release, `scripts/analyze.py`, runs the four analysis
 scripts in order.
 
+The release also holds the scenarios as text, in `data/scenarios/`: every
+scenario that has a result row, with the exact prompts, written by a script
+of the release from the frozen generator (`scripts/write_scenarios.py`). §7
+of the pre-registration releases the held-out episodes at acceptance. The
+twelve sealed chains of §A3 are not written out there.
+
 The release differs from the files here in these further ways. The §A12
 report does not record a commit, and three reports have a plain title.
 Figures are written to `figures/`. The project file names the author, has

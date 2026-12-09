@@ -1,0 +1,19 @@
+{
+  "title": "Attributing Beliefs Is Not Using Them: code and data",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Parkkila, Janne",
+      "affiliation": "LUT University"
+    }
+  ],
+  "keywords": [
+    "theory of mind",
+    "large language models",
+    "evaluation",
+    "false belief"
+  ],
+  "description": "<p>Code, data and documentation for the paper <em>Attributing Beliefs Is Not Using Them: Functional Theory of Mind across Open-Weight Language Model Scale</em> (Janne Parkkila, AAAI-27).</p><p>Theory of Mind benchmarks ask a language model what a character believes. This evaluation asks the model to act instead. A character holds a false or outdated belief and will act on it, the model gets one action, and a deterministic simulator computes whether that action helped. There is no LLM judge.</p><p>The record holds the instrument, every raw model response collected for the paper, the scripts that compute the paper's numbers from those responses, and the pre-registration with its addenda.</p><p>Code (src/, scripts/, tests/) is under the MIT License. Data, scenario text and documentation are under CC BY 4.0.</p>"
+}

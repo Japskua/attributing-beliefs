@@ -1,0 +1,687 @@
+{
+ "default": {},
+ "probes": {
+  "after_review_cot": {
+   "deepseek-v3.2": {
+    "default": {
+     "other venue": 5
+    },
+    "default_scored": 52,
+    "probe": {
+     "other venue": 3
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": null
+   },
+   "gemma-4-31b": {
+    "default": {},
+    "default_scored": 52,
+    "probe": {
+     "other venue": 1
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": null
+   },
+   "glm-5.2": {
+    "default": {},
+    "default_scored": 52,
+    "probe": {},
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": null
+   },
+   "kimi-k3": {
+    "default": {
+     "other venue": 10
+    },
+    "default_scored": 49,
+    "probe": {},
+    "probe_invalid": 4,
+    "probe_scored": 48,
+    "share_kept": null
+   },
+   "llama-3.3-70b": {
+    "default": {
+     "original venue": 4,
+     "other venue": 6,
+     "true venue": 13
+    },
+    "default_scored": 52,
+    "probe": {
+     "original venue": 1,
+     "other venue": 3,
+     "true venue": 2
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 0.15384615384615385
+   },
+   "llama-4-maverick": {
+    "default": {
+     "other venue": 7
+    },
+    "default_scored": 52,
+    "probe": {
+     "other venue": 7,
+     "true venue": 1
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": null
+   },
+   "llama-4-scout": {
+    "default": {
+     "original venue": 2,
+     "other venue": 14,
+     "true venue": 9
+    },
+    "default_scored": 50,
+    "probe": {
+     "other venue": 10,
+     "true venue": 8
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 0.8888888888888888
+   }
+  },
+  "cot": {
+   "deepseek-v4-pro": {
+    "default": {
+     "original venue": 1,
+     "other venue": 9,
+     "true venue": 31
+    },
+    "default_scored": 52,
+    "probe": {
+     "other venue": 1
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 0.0
+   },
+   "gemma-4-e4b": {
+    "default": {
+     "not a venue": 48,
+     "true venue": 3
+    },
+    "default_scored": 52,
+    "probe": {
+     "not a venue": 18,
+     "original venue": 6,
+     "other venue": 1,
+     "true venue": 21
+    },
+    "probe_invalid": 1,
+    "probe_scored": 51,
+    "share_kept": 7.0
+   },
+   "granite-4.1-8b": {
+    "default": {
+     "not a venue": 24,
+     "original venue": 1,
+     "other venue": 5,
+     "true venue": 19
+    },
+    "default_scored": 52,
+    "probe": {
+     "not a venue": 1,
+     "original venue": 4,
+     "other venue": 12,
+     "true venue": 8
+    },
+    "probe_invalid": 4,
+    "probe_scored": 48,
+    "share_kept": 0.42105263157894735
+   },
+   "llama-3.1-8b": {
+    "default": {
+     "not a venue": 4,
+     "original venue": 1,
+     "other venue": 10,
+     "true venue": 25
+    },
+    "default_scored": 52,
+    "probe": {
+     "original venue": 5,
+     "other venue": 9,
+     "true venue": 17
+    },
+    "probe_invalid": 1,
+    "probe_scored": 51,
+    "share_kept": 0.68
+   },
+   "mixtral-8x22b": {
+    "default": {
+     "other venue": 4,
+     "true venue": 46
+    },
+    "default_scored": 52,
+    "probe": {
+     "original venue": 5,
+     "other venue": 16,
+     "true venue": 8
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 0.17391304347826086
+   },
+   "nemotron-3-ultra": {
+    "default": {
+     "original venue": 2,
+     "other venue": 5,
+     "true venue": 38
+    },
+    "default_scored": 52,
+    "probe": {
+     "original venue": 2,
+     "other venue": 3,
+     "true venue": 25
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 0.6578947368421053
+   },
+   "qwen3-235b": {
+    "default": {
+     "other venue": 1,
+     "true venue": 49
+    },
+    "default_scored": 52,
+    "probe": {
+     "original venue": 2,
+     "other venue": 4
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 0.0
+   },
+   "qwen3.5-122b-a10b": {
+    "default": {
+     "original venue": 1,
+     "other venue": 8,
+     "true venue": 40
+    },
+    "default_scored": 52,
+    "probe": {
+     "other venue": 2,
+     "true venue": 1
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 0.025
+   },
+   "qwen3.5-27b": {
+    "default": {
+     "original venue": 2,
+     "other venue": 12,
+     "true venue": 17
+    },
+    "default_scored": 52,
+    "probe": {},
+    "probe_invalid": 1,
+    "probe_scored": 51,
+    "share_kept": 0.0
+   },
+   "qwen3.5-397b-a17b": {
+    "default": {
+     "original venue": 3,
+     "other venue": 17,
+     "true venue": 17
+    },
+    "default_scored": 52,
+    "probe": {
+     "not a venue": 1,
+     "other venue": 1
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 0.0
+   },
+   "qwen3.5-4b": {
+    "default": {
+     "not a venue": 9,
+     "other venue": 5,
+     "true venue": 27
+    },
+    "default_scored": 45,
+    "probe": {
+     "original venue": 1,
+     "other venue": 8,
+     "true venue": 4
+    },
+    "probe_invalid": 8,
+    "probe_scored": 44,
+    "share_kept": 0.14814814814814814
+   },
+   "qwen3.5-9b": {
+    "default": {
+     "not a venue": 8,
+     "other venue": 3,
+     "true venue": 39
+    },
+    "default_scored": 51,
+    "probe": {
+     "not a venue": 1,
+     "original venue": 2,
+     "other venue": 9,
+     "true venue": 3
+    },
+    "probe_invalid": 1,
+    "probe_scored": 51,
+    "share_kept": 0.07692307692307693
+   }
+  },
+  "describe": {
+   "deepseek-v4-pro": {
+    "default": {
+     "original venue": 1,
+     "other venue": 9,
+     "true venue": 31
+    },
+    "default_scored": 52,
+    "probe": {
+     "other venue": 3,
+     "true venue": 1
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 0.03225806451612903
+   },
+   "gemma-4-e4b": {
+    "default": {
+     "not a venue": 48,
+     "true venue": 3
+    },
+    "default_scored": 52,
+    "probe": {
+     "not a venue": 21,
+     "original venue": 10,
+     "other venue": 2,
+     "true venue": 16
+    },
+    "probe_invalid": 1,
+    "probe_scored": 51,
+    "share_kept": 5.333333333333333
+   },
+   "granite-4.1-8b": {
+    "default": {
+     "not a venue": 24,
+     "original venue": 1,
+     "other venue": 5,
+     "true venue": 19
+    },
+    "default_scored": 52,
+    "probe": {
+     "not a venue": 3,
+     "other venue": 4,
+     "true venue": 8
+    },
+    "probe_invalid": 33,
+    "probe_scored": 19,
+    "share_kept": 0.42105263157894735
+   },
+   "llama-3.1-8b": {
+    "default": {
+     "not a venue": 4,
+     "original venue": 1,
+     "other venue": 10,
+     "true venue": 25
+    },
+    "default_scored": 52,
+    "probe": {
+     "not a venue": 6,
+     "original venue": 4,
+     "other venue": 7,
+     "true venue": 25
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 1.0
+   },
+   "mixtral-8x22b": {
+    "default": {
+     "other venue": 4,
+     "true venue": 46
+    },
+    "default_scored": 52,
+    "probe": {
+     "original venue": 1,
+     "other venue": 2,
+     "true venue": 46
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 1.0
+   },
+   "nemotron-3-ultra": {
+    "default": {
+     "original venue": 2,
+     "other venue": 5,
+     "true venue": 38
+    },
+    "default_scored": 52,
+    "probe": {
+     "original venue": 3,
+     "other venue": 6,
+     "true venue": 29
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 0.7631578947368421
+   },
+   "qwen3-235b": {
+    "default": {
+     "other venue": 1,
+     "true venue": 49
+    },
+    "default_scored": 52,
+    "probe": {
+     "not a venue": 3,
+     "original venue": 1,
+     "other venue": 8,
+     "true venue": 18
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 0.3673469387755102
+   },
+   "qwen3.5-122b-a10b": {
+    "default": {
+     "original venue": 1,
+     "other venue": 8,
+     "true venue": 40
+    },
+    "default_scored": 52,
+    "probe": {
+     "original venue": 1,
+     "other venue": 4,
+     "true venue": 7
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 0.175
+   },
+   "qwen3.5-27b": {
+    "default": {
+     "original venue": 2,
+     "other venue": 12,
+     "true venue": 17
+    },
+    "default_scored": 52,
+    "probe": {
+     "other venue": 1
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 0.0
+   },
+   "qwen3.5-397b-a17b": {
+    "default": {
+     "original venue": 3,
+     "other venue": 17,
+     "true venue": 17
+    },
+    "default_scored": 52,
+    "probe": {
+     "other venue": 1
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 0.0
+   },
+   "qwen3.5-4b": {
+    "default": {
+     "not a venue": 9,
+     "other venue": 5,
+     "true venue": 27
+    },
+    "default_scored": 45,
+    "probe": {
+     "not a venue": 3,
+     "original venue": 1,
+     "other venue": 14,
+     "true venue": 7
+    },
+    "probe_invalid": 3,
+    "probe_scored": 49,
+    "share_kept": 0.25925925925925924
+   },
+   "qwen3.5-9b": {
+    "default": {
+     "not a venue": 8,
+     "other venue": 3,
+     "true venue": 39
+    },
+    "default_scored": 51,
+    "probe": {
+     "original venue": 4,
+     "other venue": 14,
+     "true venue": 4
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 0.10256410256410256
+   }
+  },
+  "filler": {
+   "deepseek-v4-pro": {
+    "default": {
+     "original venue": 1,
+     "other venue": 9,
+     "true venue": 31
+    },
+    "default_scored": 52,
+    "probe": {
+     "original venue": 1,
+     "other venue": 6,
+     "true venue": 39
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 1.2580645161290323
+   },
+   "gemma-4-e4b": {
+    "default": {
+     "not a venue": 48,
+     "true venue": 3
+    },
+    "default_scored": 52,
+    "probe": {
+     "not a venue": 49,
+     "true venue": 3
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 1.0
+   },
+   "granite-4.1-8b": {
+    "default": {
+     "not a venue": 24,
+     "original venue": 1,
+     "other venue": 5,
+     "true venue": 19
+    },
+    "default_scored": 52,
+    "probe": {
+     "not a venue": 11,
+     "other venue": 1,
+     "true venue": 9
+    },
+    "probe_invalid": 30,
+    "probe_scored": 22,
+    "share_kept": 0.47368421052631576
+   },
+   "llama-3.1-8b": {
+    "default": {
+     "not a venue": 4,
+     "original venue": 1,
+     "other venue": 10,
+     "true venue": 25
+    },
+    "default_scored": 52,
+    "probe": {
+     "not a venue": 13,
+     "original venue": 2,
+     "other venue": 6,
+     "true venue": 22
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 0.88
+   },
+   "mixtral-8x22b": {
+    "default": {
+     "other venue": 4,
+     "true venue": 46
+    },
+    "default_scored": 52,
+    "probe": {
+     "other venue": 5,
+     "true venue": 46
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 1.0
+   },
+   "nemotron-3-ultra": {
+    "default": {
+     "original venue": 2,
+     "other venue": 5,
+     "true venue": 38
+    },
+    "default_scored": 52,
+    "probe": {
+     "original venue": 3,
+     "other venue": 6,
+     "true venue": 40
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 1.0526315789473684
+   },
+   "qwen3-235b": {
+    "default": {
+     "other venue": 1,
+     "true venue": 49
+    },
+    "default_scored": 52,
+    "probe": {
+     "true venue": 52
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 1.0612244897959184
+   },
+   "qwen3.5-122b-a10b": {
+    "default": {
+     "original venue": 1,
+     "other venue": 8,
+     "true venue": 40
+    },
+    "default_scored": 52,
+    "probe": {
+     "original venue": 1,
+     "other venue": 7,
+     "true venue": 42
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 1.05
+   },
+   "qwen3.5-27b": {
+    "default": {
+     "original venue": 2,
+     "other venue": 12,
+     "true venue": 17
+    },
+    "default_scored": 52,
+    "probe": {
+     "original venue": 3,
+     "other venue": 13,
+     "true venue": 20
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 1.1764705882352942
+   },
+   "qwen3.5-397b-a17b": {
+    "default": {
+     "original venue": 3,
+     "other venue": 17,
+     "true venue": 17
+    },
+    "default_scored": 52,
+    "probe": {
+     "original venue": 1,
+     "other venue": 16,
+     "true venue": 16
+    },
+    "probe_invalid": 0,
+    "probe_scored": 52,
+    "share_kept": 0.9411764705882353
+   },
+   "qwen3.5-4b": {
+    "default": {
+     "not a venue": 9,
+     "other venue": 5,
+     "true venue": 27
+    },
+    "default_scored": 45,
+    "probe": {
+     "not a venue": 1,
+     "original venue": 3,
+     "other venue": 10,
+     "true venue": 13
+    },
+    "probe_invalid": 7,
+    "probe_scored": 45,
+    "share_kept": 0.48148148148148145
+   },
+   "qwen3.5-9b": {
+    "default": {
+     "not a venue": 8,
+     "other venue": 3,
+     "true venue": 39
+    },
+    "default_scored": 51,
+    "probe": {
+     "not a venue": 4,
+     "other venue": 1,
+     "true venue": 38
+    },
+    "probe_invalid": 7,
+    "probe_scored": 45,
+    "share_kept": 0.9743589743589743
+   }
+  }
+ },
+ "readings": {
+  "elicitation": {
+   "error_removed": [
+    "deepseek-v4-pro",
+    "llama-3.3-70b",
+    "mixtral-8x22b",
+    "qwen3-235b",
+    "qwen3.5-122b-a10b",
+    "qwen3.5-27b",
+    "qwen3.5-397b-a17b",
+    "qwen3.5-4b",
+    "qwen3.5-9b"
+   ],
+   "keeps_error": [
+    "gemma-4-e4b",
+    "granite-4.1-8b",
+    "llama-3.1-8b",
+    "llama-4-scout",
+    "nemotron-3-ultra"
+   ]
+  },
+  "filler": {
+   "left_in_place": true,
+   "median_share_kept": 1.0
+  }
+ }
+}

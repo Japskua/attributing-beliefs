@@ -1,0 +1,12 @@
+Data, scenario text and documentation
+
+Copyright (c) 2026 Janne Parkkila
+
+Everything in this repository that is not code is licensed under the
+Creative Commons Attribution 4.0 International licence (CC BY 4.0):
+
+    https://creativecommons.org/licenses/by/4.0/
+
+That covers the raw model responses and reports in data/, the scenario text
+the instrument generates, and the pre-registration and its addenda in docs/.
+Code (src/, scripts/, tests/) is under the MIT License; see LICENSE.

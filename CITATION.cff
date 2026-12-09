@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "Attributing Beliefs Is Not Using Them: code and data"
+type: dataset
+authors:
+  - family-names: Parkkila
+    given-names: Janne
+    affiliation: "LUT University"
+repository-code: "https://github.com/Japskua/attributing-beliefs"
+keywords:
+  - theory of mind
+  - large language models
+  - evaluation
+  - false belief
+preferred-citation:
+  type: conference-paper
+  title: "Attributing Beliefs Is Not Using Them: Functional Theory of Mind across Open-Weight Language Model Scale"
+  authors:
+    - family-names: Parkkila
+      given-names: Janne
+      affiliation: "LUT University"
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence"
+  publisher:
+    name: "AAAI Press"
+  year: 2027

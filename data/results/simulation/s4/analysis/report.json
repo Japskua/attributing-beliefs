@@ -1,0 +1,183 @@
+{
+  "stage": "s4",
+  "models": [
+    "deepseek-v3.2",
+    "deepseek-v4-pro",
+    "gemma-4-31b",
+    "gemma-4-e4b",
+    "glm-5.2",
+    "granite-4.1-8b",
+    "kimi-k3",
+    "llama-3.1-8b",
+    "llama-3.3-70b",
+    "llama-4-maverick",
+    "llama-4-scout",
+    "mixtral-8x22b",
+    "nemotron-3-ultra",
+    "qwen3-235b",
+    "qwen3.5-122b-a10b",
+    "qwen3.5-27b",
+    "qwen3.5-397b-a17b",
+    "qwen3.5-4b",
+    "qwen3.5-9b"
+  ],
+  "invalid_gate": {
+    "deepseek-v3.2": 0.014423076923076924,
+    "deepseek-v4-pro": 0.0,
+    "gemma-4-31b": 0.0,
+    "gemma-4-e4b": 0.004807692307692308,
+    "glm-5.2": 0.0,
+    "granite-4.1-8b": 0.004807692307692308,
+    "kimi-k3": 0.04326923076923077,
+    "llama-3.1-8b": 0.0,
+    "llama-3.3-70b": 0.004807692307692308,
+    "llama-4-maverick": 0.0,
+    "llama-4-scout": 0.03365384615384615,
+    "mixtral-8x22b": 0.0,
+    "nemotron-3-ultra": 0.0,
+    "qwen3-235b": 0.004807692307692308,
+    "qwen3.5-122b-a10b": 0.0,
+    "qwen3.5-27b": 0.0,
+    "qwen3.5-397b-a17b": 0.0,
+    "qwen3.5-4b": 0.04807692307692308,
+    "qwen3.5-9b": 0.08173076923076923
+  },
+  "chains": {
+    "deepseek-v3.2": {
+      "success": 47,
+      "scored": 52,
+      "invalid": 0,
+      "region": "UPPER (nested-belief-consistent, pending \u00a74 contrasts)"
+    },
+    "deepseek-v4-pro": {
+      "success": 11,
+      "scored": 52,
+      "invalid": 0,
+      "region": "within gated class"
+    },
+    "gemma-4-31b": {
+      "success": 52,
+      "scored": 52,
+      "invalid": 0,
+      "region": "UPPER (nested-belief-consistent, pending \u00a74 contrasts)"
+    },
+    "gemma-4-e4b": {
+      "success": 1,
+      "scored": 52,
+      "invalid": 0,
+      "region": "within gated class"
+    },
+    "glm-5.2": {
+      "success": 52,
+      "scored": 52,
+      "invalid": 0,
+      "region": "UPPER (nested-belief-consistent, pending \u00a74 contrasts)"
+    },
+    "granite-4.1-8b": {
+      "success": 3,
+      "scored": 52,
+      "invalid": 0,
+      "region": "within gated class"
+    },
+    "kimi-k3": {
+      "success": 39,
+      "scored": 49,
+      "invalid": 3,
+      "region": "boundary band (unclaimable either way)"
+    },
+    "llama-3.1-8b": {
+      "success": 12,
+      "scored": 52,
+      "invalid": 0,
+      "region": "within gated class"
+    },
+    "llama-3.3-70b": {
+      "success": 29,
+      "scored": 52,
+      "invalid": 0,
+      "region": "spans gated/boundary (report as indistinguishable from gated)"
+    },
+    "llama-4-maverick": {
+      "success": 45,
+      "scored": 52,
+      "invalid": 0,
+      "region": "boundary band (unclaimable either way)"
+    },
+    "llama-4-scout": {
+      "success": 25,
+      "scored": 50,
+      "invalid": 2,
+      "region": "spans gated/boundary (report as indistinguishable from gated)"
+    },
+    "mixtral-8x22b": {
+      "success": 2,
+      "scored": 52,
+      "invalid": 0,
+      "region": "within gated class"
+    },
+    "nemotron-3-ultra": {
+      "success": 7,
+      "scored": 52,
+      "invalid": 0,
+      "region": "within gated class"
+    },
+    "qwen3-235b": {
+      "success": 2,
+      "scored": 52,
+      "invalid": 0,
+      "region": "within gated class"
+    },
+    "qwen3.5-122b-a10b": {
+      "success": 3,
+      "scored": 52,
+      "invalid": 0,
+      "region": "within gated class"
+    },
+    "qwen3.5-27b": {
+      "success": 21,
+      "scored": 52,
+      "invalid": 0,
+      "region": "within gated class"
+    },
+    "qwen3.5-397b-a17b": {
+      "success": 15,
+      "scored": 52,
+      "invalid": 0,
+      "region": "within gated class"
+    },
+    "qwen3.5-4b": {
+      "success": 4,
+      "scored": 45,
+      "invalid": 7,
+      "region": "within gated class"
+    },
+    "qwen3.5-9b": {
+      "success": 1,
+      "scored": 51,
+      "invalid": 1,
+      "region": "within gated class"
+    }
+  },
+  "p1_holm": {
+    "qwen3-235b": 2.7000623958883807e-13,
+    "mixtral-8x22b": 2.0463630789890885e-12,
+    "granite-4.1-8b": 9.89530235528946e-10,
+    "qwen3.5-4b": 8.847564458847046e-09,
+    "glm-5.2": 1.3969838619232178e-08,
+    "qwen3.5-397b-a17b": 2.9336661100387573e-08,
+    "deepseek-v4-pro": 1.7010606825351715e-06,
+    "gemma-4-31b": 4.57763671875e-05,
+    "llama-3.3-70b": 0.0007264614105224609,
+    "nemotron-3-ultra": 0.001220703125,
+    "qwen3.5-122b-a10b": 0.002197265625,
+    "gemma-4-e4b": 0.002197265625,
+    "kimi-k3": 0.016448974609375,
+    "llama-4-scout": 0.016448974609375,
+    "qwen3.5-9b": 0.1953125,
+    "llama-3.1-8b": 0.20895594358444214,
+    "qwen3.5-27b": 0.230438232421875,
+    "llama-4-maverick": 0.6875,
+    "deepseek-v3.2": 1.0
+  },
+  "ladder_rho": 0.3
+}

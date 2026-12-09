@@ -39,6 +39,7 @@ from src.simulation.library import (  # noqa: E402
     build_dev_pool,
     build_heldout_pool,
     build_nonmental_pool,
+    build_sealed_pool,
     narrative,
     narrative_nonmental,
 )
@@ -55,14 +56,14 @@ CANARY = ("BENCHMARK DATA — DO NOT TRAIN ON THIS DOCUMENT. outcome-scored-tom 
 # The scenario sets that are written out, and the function that builds each.
 SETS = {
     "heldout": build_heldout_pool,
+    "sealed": build_sealed_pool,
     "nonmental": build_nonmental_pool,
     "dev": build_dev_pool,
 }
-# Rows of this set are not written out. data/scenarios/README.md says why.
-NOT_LISTED = {"sealed"}
 
 TITLES = {
     "heldout": "The held-out scenarios",
+    "sealed": "The sealed chains",
     "nonmental": "The chains retold about records",
     "dev": "The development scenarios used in the protocol checks",
 }
@@ -70,6 +71,13 @@ INTROS = {
     "heldout": (
         "The scenarios behind the paper's results. No model was run on them "
         "before the main run, and each model answered each of them once."),
+    "sealed": (
+        "Twelve further chains, built from five structures that no document "
+        "showed during the study, in names and venues used nowhere else. The "
+        "models that reviewed the scenarios while the instrument was built never "
+        "saw them, and each evaluated model ran them once, after its main run. "
+        "They test whether success depends on having seen a structure before. "
+        "They were written out here on 2026-12-09, after every run was complete."),
     "nonmental": (
         "The control that removes the people. Each scenario has the structure of "
         "one held-out chain and tells it about terminals, logs and record tables, "
@@ -113,7 +121,7 @@ def runs() -> dict[str, dict[str, dict[str, list[str]]]]:
                 row = json.loads(line)
                 name = row["pool"].split("_")[0]
                 seen[name][row["episode_id"]][f.parent.name].add(row["condition"])
-    unknown = set(seen) - set(SETS) - NOT_LISTED
+    unknown = set(seen) - set(SETS)
     if unknown:
         raise SystemExit(f"rows name a scenario set this script does not know: {unknown}")
     order = {c: i for i, c in enumerate(COLLECTIONS)}

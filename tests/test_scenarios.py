@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 
 from scripts import write_scenarios
+from src.simulation.runner import normalize_action, parse_action, score_literal
 
 
 def test_the_files_are_what_the_code_generates():
@@ -29,3 +30,39 @@ def test_each_condition_in_the_rows_can_be_rebuilt():
             for conditions in e["run_in"].values():
                 for c in conditions:
                     assert data["conditions"][c]["prompt"] in e["prompts"], (e["episode_id"], c)
+
+
+def test_every_result_row_scores_the_same_on_the_written_scenario():
+    """The stored rows were collected on these scenarios.
+
+    A row keeps the simulator's account of what happened, which names the
+    people, things and places of the scenario the model was run on. Scoring
+    each stored reply again on the scenarios written out here must give the
+    stored action, outcome and account, for every row there is.
+    """
+    episodes = {name: {ep.episode_id: ep for ep in build()}
+                for name, build in write_scenarios.SETS.items()}
+    checked = 0
+    for f in sorted(write_scenarios.RESULTS.glob("*/*.jsonl*")):
+        for line in f.read_text().splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            ep = episodes[row["pool"].split("_")[0]][row["episode_id"]]
+            where = f"{f.parent.name}/{f.name} {row['_key']}"
+            assert (row["family"], row["depth"]) == (ep.family.value, ep.depth), where
+            if row["condition"] in ("literal", "literal_cot"):
+                stated = score_literal(row["raw_response"], ep)
+                outcome = {True: "success", False: "failure", None: "invalid"}[stated]
+                assert row["outcome"] == outcome, where
+            else:
+                action = parse_action(row["raw_response"])
+                if action is None:
+                    assert (row["outcome"], row["action"]) == ("invalid", None), where
+                else:
+                    action = normalize_action(action, ep)
+                    outcome, trace = ep.simulate(action)
+                    assert (action.render(), outcome.value, trace) == (
+                        row["action"], row["outcome"], row["trace"]), where
+            checked += 1
+    assert checked == 10_695

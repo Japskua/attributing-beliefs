@@ -1502,8 +1502,27 @@ scripts in order.
 The release also holds the scenarios as text, in `data/scenarios/`: every
 scenario that has a result row, with the exact prompts, written by a script
 of the release from the frozen generator (`scripts/write_scenarios.py`). §7
-of the pre-registration releases the held-out episodes at acceptance. The
-twelve sealed chains of §A3 are not written out there.
+of the pre-registration releases the held-out episodes at acceptance.
+
+The twelve sealed chains of §A3 are written out there too (author's
+decision, 2026-12-09). §A3 kept them out of every rendered document so that
+no reviewing model and no evaluated model could have read them. Every model
+ran them once at S4 and the two reference models once under §A8. Those
+rows were committed on 2026-07-27; no sealed row was collected after that,
+and none will be. The final version of
+the paper says the structures appeared in no document "before the runs". In
+this repository the sealed chains still appear in no rendered document
+under `paper/` or `docs/`, and the test that asserts it is unchanged: the
+text is written inside the release only.
+
+Three checks tie the written text to the runs (2026-12-09). `src/simulation/`
+has no change since the `freeze-v8.1` tag (2026-07-24), which precedes the
+first S3 row. Every prompt of every scenario set, rebuilt from the code at
+each of the ten versions of `scripts/run_study.py` since it was first
+committed and at the commit recorded in the §A12 rows, is identical to the
+released text. And scoring each stored reply again on the released
+scenarios gives the stored action, outcome and trace for all 10,695 rows,
+the two dropped models' included; that last check is a test of the release.
 
 The release differs from the files here in these further ways. The §A12
 report does not record a commit, and three reports have a plain title.

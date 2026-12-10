@@ -47,6 +47,8 @@ Median recovery: filler **-2%**, describe **+39%**. Describe is not a non-reason
 - **filler**: reasoned 48/580 (38% success) vs did not 532 (11% success)
 - **describe**: reasoned 421/587 (67% success) vs did not 166 (10% success)
 
+Spearman rho (share of a model's describe responses that reason vs its describe recovery) = **0.82** over 12 models.
+
 ## §A8 Frontier reference (exploratory, two labs)
 
 | model | spontaneous | + elicitation | sealed | len sp. | len el. |
@@ -86,4 +88,4 @@ Median change in the literal probe under elicitation: **+4%** over 19 models, ag
 
 ## Deliberation length vs success (S4, pre-registered condition)
 
-Spearman rho (median action-response length vs chain success) = **0.65** over 19 models.
+Spearman rho (median action-response length vs chain success) = **0.68** over 19 models.

@@ -64,6 +64,33 @@ def rate(rows: list[dict]) -> tuple[float, int, float]:
             statistics.median(len(r["raw_response"] or "") for r in sc))
 
 
+def spearman(a: list[float], b: list[float]) -> float:
+    """Spearman's rank correlation, with tied values given their average rank.
+
+    The submitted paper's 0.65 and 0.72 came from a version that ranked tied
+    values in file order (ADDENDUM A13.4); this is the standard computation.
+    """
+    def rk(v: list[float]) -> list[float]:
+        o = sorted(range(len(v)), key=lambda i: v[i])
+        r = [0.0] * len(v)
+        i = 0
+        while i < len(o):
+            j = i
+            while j + 1 < len(o) and v[o[j + 1]] == v[o[i]]:
+                j += 1
+            for k in range(i, j + 1):
+                r[o[k]] = (i + j) / 2
+            i = j + 1
+        return r
+    ra, rb = rk(a), rk(b)
+    n = len(a)
+    ma, mb = sum(ra) / n, sum(rb) / n
+    num = sum((x - ma) * (y - mb) for x, y in zip(ra, rb, strict=True))
+    den = math.sqrt(sum((x - ma) ** 2 for x in ra)
+                    * sum((y - mb) ** 2 for y in rb))
+    return num / den if den else float("nan")
+
+
 def mcnemar_exact(b: int, c: int) -> float:
     n = b + c
     if n == 0:
@@ -120,7 +147,7 @@ def main() -> None:
             "places and objects in the scene. Neither mentions beliefs.", "",
             "| model | default | filler | describe | elicited | len fill | "
             "len desc | desc reasoned |", "|---|---|---|---|---|---|---|---|"]
-    d_fill, d_desc = [], []
+    d_fill, d_desc, share_desc = [], [], []
     for f in sorted((ROOT / "filler").glob("*.jsonl")):
         m = f.stem
         base = [r for r in load(ROOT / "s4" / f"{m}.jsonl")
@@ -140,6 +167,7 @@ def main() -> None:
         rs = sum(bool(mark.search(r["raw_response"] or "")) for r in sd) / len(sd)
         d_fill.append(fr - br)
         d_desc.append(dr - br)
+        share_desc.append(rs)
         out.append(f"| {m} | {br:.0%} | {fr:.0%} ({fr - br:+.0%}) | "
                    f"{dr:.0%} ({dr - br:+.0%}) | {cr:.0%} | {fl:.0f} | "
                    f"{dl:.0f} | {rs:.0%} |")
@@ -166,7 +194,10 @@ def main() -> None:
             out.append(f"- **{cond}**: reasoned {n1}/{n1 + n0} "
                        f"({k1 / n1:.0%} success) vs did not {n0} "
                        f"({k0 / n0:.0%} success)" if n1 and n0 else "")
-        out.append("")
+        out += ["", f"Spearman rho (share of a model's describe responses that "
+                    f"reason vs its describe recovery) = "
+                    f"**{spearman(share_desc, d_desc):.2f}** over "
+                    f"{len(d_desc)} models.", ""]
 
     # ---------------- §A8 frontier reference ----------------
     out += ["## §A8 Frontier reference (exploratory, two labs)", "",
@@ -232,21 +263,6 @@ def main() -> None:
         if n_:
             xs.append(l_)
             ys.append(r_)
-
-    def spearman(a, b):
-        def rk(v):
-            o = sorted(range(len(v)), key=lambda i: v[i])
-            r = [0.0] * len(v)
-            for p_, i in enumerate(o):
-                r[i] = p_
-            return r
-        ra, rb = rk(a), rk(b)
-        n = len(a)
-        ma, mb = sum(ra) / n, sum(rb) / n
-        num = sum((x - ma) * (y - mb) for x, y in zip(ra, rb))
-        den = math.sqrt(sum((x - ma) ** 2 for x in ra)
-                        * sum((y - mb) ** 2 for y in rb))
-        return num / den if den else float("nan")
 
     out.append(f"Spearman rho (median action-response length vs chain "
                f"success) = **{spearman(xs, ys):.2f}** over {len(xs)} models.")

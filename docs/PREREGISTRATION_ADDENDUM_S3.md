@@ -1549,3 +1549,109 @@ was piloted, and no data were collected with it. Its stopping date
 (2026-09-30) passed without collection. The paper says so under Limitations
 and in the supplement. The `humanstudy/` files that §A11 names are not part
 of the public release.
+
+### A13.4 Fact-check of the final text (2026-12-10; corrections of wording, no new result)
+
+Before the final version was built, every number and claim in the paper and
+the supplement was checked against the stored rows, the committed reports,
+the code and the cited sources. No model was called, no stored row changed,
+and no pre-registered number is altered. This note records what the check
+computed and what it changed, so that the final text can be compared with
+the submitted one.
+
+**What the check computed.** Three things were computed from stored rows.
+Only the first enters the paper.
+
+1. The two rank correlations of the exploratory sections, with tied ranks
+   averaged. The analysis code ranked tied values in file order, which is
+   not how Spearman's coefficient is defined. That gave 0.65 for response
+   length against chain success and 0.72 for the share of describe
+   responses that reason against recovery, the figures in the submitted
+   paper. Computed the standard way they are 0.68 (p = 0.001 where the
+   paper had 0.003) and 0.82. `scripts/analyze_probes.py` now averages tied
+   ranks and prints both coefficients; the second had been computed by hand
+   and was in no report. `probes_report.md` changes in those two lines and
+   nowhere else. The paper and the supplement now give the standard values,
+   and the supplement names the submitted ones. The correlations along the
+   Qwen3.5 sizes have no tied values and do not change.
+2. Whether the two belief-free policies fail on every test of the evaluation
+   set. They do, on all 88. For chains the belief-blind policy is defined to
+   act as the reality-only one, so it is not a separate test there. The
+   paper and the supplement now say so.
+3. How the note-family failures divide by kind, to check a sentence of the
+   supplement that explained them. The sentence was wrong and is replaced by
+   one that makes no claim about frequencies. No count is reported.
+
+A fourth number is not new: the ungated structure-lookup policy scores 44 of
+52 on the chain tests (85%, interval 72% to 92%) in the audit print that
+was made before collection. The submitted paper did not mention it. The
+supplement now names it, and the Limitations paragraph gives the figure.
+
+**Two errors of fact, corrected.** The paper said that no reviewer found a
+new shortcut in the last two review rounds. One was found in round 15 and
+repaired; only round 16 was clean. The paper gave the median length of
+gemma-4-e4b's responses under the reasoning sentence as 3,286 characters;
+the report and the supplement table say 3,276.
+
+**Claims narrowed to what the data show.** No number changes in any of
+these.
+
+- The blind condition shows that nothing else in the wording gives the
+  answer away. The paper no longer says that it shows the belief is what
+  those items measure.
+- Eleven models score below chance. In eight of them most wrong answers go
+  to the true venue (§A13.1 readout); the paper said this of all eleven.
+- Of the eleven models that state the belief more often than they act on
+  it, three state it in 31% to 40% of scenarios, where guessing among the
+  four listed venues gives 25%. The paper now says so.
+- nemotron-3-ultra "mostly ignored" the reasoning sentence; it rose from
+  13% to 42% (§A7), so "ignored" and "stayed at" were too strong.
+- The median change of 4 points in the literal probe is over nineteen
+  models and the 61 points for the action over twelve; the paper now names
+  both groups.
+- The correlation between reasoning and recovery belongs to the describe
+  condition, not to both writing controls.
+- Eight models clear the bar only with the sentence or with reasoning on.
+  The paper called this group the majority; it now gives the three counts
+  (3, 8 and 8).
+- With reasoning on, eight of ten models clear the bar against three of the
+  same ten with it off; the abstract now gives both counts.
+- kimi-k3's literal score is 49% on scorable pairs, as the table of stating
+  against acting has it, not 50%.
+- The figure's example is illustrative and is not one of the evaluated
+  scenarios; the caption now says so.
+- The review rounds are numbered one to sixteen. The first two examined the
+  question-answering predecessor of this design and round thirteen reviewed
+  a draft of the paper. The paper now says so.
+- The reference points and the evaluation set were fixed before any model
+  was run on that set; three local models had been run on pilot scenarios
+  before then.
+- Decoding: top-p was never set, so each server used its default. The
+  supplement said 1.0.
+- Smaller corrections in the supplement: five models, not four, reason in
+  every describe response; five small models ran locally, not the five
+  smallest; the 5,928 calls include 119 INVALID responses; granite's
+  median of 57 characters was not over all its replies; the third frontier
+  developer was dropped for two different reasons; the record of
+  llama-3.2-3b is incomplete; the reasoning-on run was preceded by twenty
+  calls on development scenarios (§A12.10).
+
+**Departures from the registration that the supplement now names.** The
+registration (§4) named a paired comparison of each model with each
+boundary reader, and §A1 made the upper region depend on it. It was not
+run, and the classification rests on the interval rule alone. The ordered
+trend test across the Qwen3.5 sizes was not run; the report gives a rank
+correlation, and the supplement its exact permutation test. The
+venue-distance score was not computed. None of these has been run since.
+
+The registration also named a documented web search for the held-out names
+and venue phrases before the run (§7), which §3 makes the review of any
+score near 100%. The author recalls (2026-12-10) that some such searches
+were made. No record of them was kept and they cannot be called
+exhaustive, so the paper does not rely on them: the two scores of 100% rest
+on the sealed set and the fully informed controls.
+
+**Sources.** Sentences that describe other papers were reworded where they
+said more than those papers do, and four bibliography entries were brought
+up to date (two preprints have since been published, one author list was
+incomplete, one entry lacked its pages). No reference was added or removed.

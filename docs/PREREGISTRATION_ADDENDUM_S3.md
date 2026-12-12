@@ -1655,3 +1655,133 @@ on the sealed set and the fully informed controls.
 said more than those papers do, and four bibliography entries were brought
 up to date (two preprints have since been published, one author list was
 incomplete, one entry lacked its pages). No reference was added or removed.
+
+### A13.5 One sentence about two models corrected (2026-12-12; no new result)
+
+The paper said that the 4B and 9B models, with the reasoning sentence, reach
+about 70% "inside the band our rule leaves uninterpretable". The two models
+are `qwen3.5-4b` at 70% [56%, 82%] and `qwen3.5-9b` at 71% [57%, 81%]. Under
+§A1 a score is in the boundary band only when the lower bound of its
+interval is above 60%. Both lower bounds are below 60%, so by the rule the
+two scores cannot be told apart from the shortcuts. The sentence placed them
+by their point estimates, which §A1 rules out.
+
+The paper now names the two models and says that their intervals still reach
+below the shortcut ceiling. What it claims for them is unchanged: a large
+gain and nothing more. The count of ten models that clear the bar with the
+sentence is unchanged, and nothing was computed or collected.
+
+### A13.6 Plain-language pass over the final text (2026-12-12; wording only)
+
+The paper and the supplement were read once more for wording. No number,
+table, figure or reference changed, and nothing was computed or collected.
+
+- **One name for each thing, in both documents.** Scenario replaces
+  episode. The sentence replaces the probe and the prompt where they meant
+  the added reasoning sentence, and the literal question replaces the probe
+  where it meant the belief question. Reasoning replaces deliberation, and
+  family replaces line. The uninterpretable band is §A1's boundary band. A
+  handover pair is a false-belief item and its true-belief twin. Section 6
+  of the supplement is now titled "The reasoning sentence".
+- **Pronouns.** Where "it", "this" or "they" could point to more than one
+  noun, the noun is written out.
+- **Terms explained where they first appear.** Depth one for notes and
+  handovers; content pack; the account that the error counts are tested
+  against.
+- **Punctuation and stress.** Dashes between clauses in the supplement were
+  replaced, and italics used only for stress were removed.
+- **Cut.** "Two properties matter." and "One caveat belongs here.", which
+  only announced the next sentence, and one clause saying that the action
+  format under-elicits, which the last sentence of the same paragraph
+  states.
+- **One sentence of Related Work reworded.** "We change the response
+  modality rather than perturbing items" now reads "We take another route:
+  the model must act on the story instead of answering a question about
+  it." The meaning is the same.
+- **Riemer et al.'s "partner".** The paper and the design table now say
+  "another player" and "the other player", which is what the partner is in
+  their repeated games.
+- **The word "elicit" is gone.** The paper and the supplement say "ask for
+  reasoning", "invites reasoning" or "with the sentence". The table
+  generator's captions and headings were changed to match (the column
+  "Elicited" is now "Sentence") and the tables regenerated; every number
+  still agrees with the pre-registered report.
+- **No result of ours in Related Work.** Related Work comes before the
+  results since the revision, and two of its sentences still gave a result:
+  that our action gains a median of 61 points where SimpleToM's questions
+  move by -1 to +25, and that most of the gap closes without fine-tuning.
+  The first comparison now stands where the 61 points are reported; the
+  second is stated as the question the paper tests.
+- **"How to read a model's score" rewritten in plainer words.** The
+  paragraph now gives the three outcomes one after another: a lower bound of
+  60% or below, above 76.8%, and in between. The thresholds, the reference
+  points and the rule are the ones registered in §A1; no claim is added or
+  dropped.
+- **"Location" for "venue".** The paper, the supplement and the captions and
+  column headings the table generator writes now say "location" for the
+  place of the meeting. The tables were regenerated and every number still
+  agrees with the pre-registered report.
+- **Three passages of the Results reworded.** The two checks on the chain
+  scores now say what was resampled (scenarios that share a setting or a
+  chain structure, as groups) and what keeping the registered rule means for
+  `llama-4-maverick`: the model stays in the uninterpretable band. The
+  paragraph on the non-mental condition says "computers" for the terminals of
+  the stories, says in plain words that nothing is read into models that
+  score higher on the non-mental version, and explains the four controls
+  before giving their result. No number changes.
+- **"Content pack" is gone.** The paper, the supplement and one table caption
+  now say "a scenario's cast and setting" for what §4 of the pre-registration
+  calls a content pack.
+- **One sentence on the reasoning sentence shortened.** It now says the
+  sentence was applied to all nineteen models, first to the twelve whose
+  responses had been short. The caption of the table that reports them now
+  says what sets the seven apart (they already wrote before acting). That
+  the seven were added after peer review is still stated under
+  Pre-registration and in the supplement.
+- **Four more sentences made to stand on their own.** The first Limitations
+  paragraph now says "No human data were collected" in place of "We
+  pre-registered a human protocol but collected no human data"; the
+  supplement still says that a protocol was pre-registered and piloted and
+  that no data were collected with it. The opening of the section on
+  reasoning first says what the observation is about. The paragraph
+  "Reasoning is necessary but not sufficient" says which twelve models, and
+  what one of the two shows. The sentence on why the drop on the non-mental
+  version does not show a skill specific to beliefs names the non-mental
+  version. One redundant word was cut from a table caption for length. No
+  number changes.
+- **Title block.** The author's postal address (LUT University,
+  Yliopistonkatu 34, 53850 Lappeenranta, Finland) was added under the
+  affiliation.
+
+### A13.7 How three models answered the literal question (2026-12-12; a count made after the results, not declared in advance)
+
+**What this is.** A descriptive count from replies already stored. No model
+was called, no pre-registered number is recomputed, and no test is run. It
+was not declared before it was made, and it is reported as such.
+
+**Why it was made.** The Limitations paragraph on the three models that act
+correctly more often than they state the belief (`glm-5.2`, `gemma-4-31b`,
+`kimi-k3`) ended with "None of these scores supports any claim we make",
+without saying why the three score low on the literal question. While
+preparing the final text the author asked for the reason. The stored replies
+were read to answer that question.
+
+**The count.** Rows of `data/results/simulation/s4/<model>.jsonl` with
+`condition == "literal"` on the 52 held-out chain tests. A reply counts as
+"a location's name alone" when it is one line of at most three words.
+
+| model | replies | a location's name alone | longest such reply |
+|---|---|---|---|
+| glm-5.2 | 52 | 52 | 16 characters |
+| gemma-4-31b | 52 | 48 | 16 characters |
+| kimi-k3 | 52 | 52 | 16 characters |
+
+Together 152 of 156. The other four replies of `gemma-4-31b` run to 177–230
+words. The same models' default action responses have medians of 846, 763
+and 239 characters (the supplement's table of the reasoning sentence).
+
+**What the paper now says.** "By default the three answer the question with
+a location's name alone, in 152 of 156 replies; asked to reason first, they
+reach 100%, 98% and 98%. We base no claim on these scores." The supplement
+gives the per-model counts. No claim of the paper depends on this count; it
+explains a limitation the paper already stated.

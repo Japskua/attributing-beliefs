@@ -161,11 +161,15 @@ To cite the code and data themselves:
   author       = {Parkkila, Janne},
   title        = {Attributing Beliefs Is Not Using Them: Code and Data},
   year         = {2026},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25119266},
   howpublished = {\url{https://github.com/Japskua/attributing-beliefs}}
 }
 ```
 
-The DOI of the archived copy will be added here once it exists.
+The code and data are archived on Zenodo. The DOI
+[10.5281/zenodo.25119266](https://doi.org/10.5281/zenodo.25119266) stands for all versions of
+the archived copy and leads to the latest one.
 
 ## Licence
 
